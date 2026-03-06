@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env/
+
+# Credentials
+credentials.json
+service_account.json
+
+# Logs
+logs/
+*.log

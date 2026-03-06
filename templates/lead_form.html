@@ -1,0 +1,265 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="page-title">Lead Details</h1>
+
+<div class="form-wrapper">
+
+<form method="POST" action="/submit" id="leadForm">
+
+<div class="form-grid">
+
+<!-- DATE -->
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" name="date" required>
+</div>
+
+<!-- COMPANY -->
+
+<div class="form-group">
+<label>Company Name *</label>
+<input type="text" name="company_name" minlength="2" maxlength="100" required>
+</div>
+
+<!-- FIRST NAME -->
+
+<div class="form-group">
+<label>First Name *</label>
+<input type="text" name="first_name"
+pattern="[A-Za-z]+" 
+title="Only alphabets allowed"
+required>
+</div>
+
+<!-- LAST NAME -->
+
+<div class="form-group">
+<label>Last Name *</label>
+<input type="text" name="last_name"
+pattern="[A-Za-z]+" 
+title="Only alphabets allowed"
+required>
+</div>
+
+<!-- DESIGNATION -->
+
+<div class="form-group">
+<label>Designation</label>
+<input type="text" name="designation">
+</div>
+
+<!-- EMAIL -->
+
+<div class="form-group">
+<label>Email *</label>
+<input type="email" name="email" required>
+</div>
+
+<!-- LINKEDIN -->
+
+<div class="form-group">
+<label>LinkedIn URL</label>
+<input type="url" name="linkedin"
+pattern="https:\/\/(www\.)?linkedin\.com\/.*"
+title="Enter valid LinkedIn URL">
+</div>
+
+<!-- WEBSITE -->
+
+<div class="form-group">
+<label>Website</label>
+<input type="url" name="website">
+</div>
+
+<!-- INDUSTRY -->
+
+<div class="form-group">
+<label>Industry</label>
+<select name="industry" id="industry"></select>
+</div>
+
+<!-- COUNTRY -->
+
+<div class="form-group">
+<label>Country</label>
+<input type="text" name="country" value="India" readonly>
+</div>
+
+<!-- STATE -->
+
+<div class="form-group">
+<label>State</label>
+<select name="state" id="state" required></select>
+</div>
+
+<!-- CITY -->
+
+<div class="form-group">
+<label>City</label>
+<select name="city" id="city" required></select>
+</div>
+
+<!-- EMPLOYEE SIZE -->
+
+<div class="form-group">
+<label>Employee Size</label>
+<select name="employee_size" id="empSize"></select>
+</div>
+
+<!-- COMPANY GROWTH -->
+
+<div class="form-group">
+<label>Company Growth</label>
+<select name="company_growth" id="growth"></select>
+</div>
+
+<!-- LEAD SOURCE -->
+
+<div class="form-group">
+<label>Lead Source</label>
+<select name="lead_source" id="leadSource"></select>
+</div>
+
+<!-- LEAD TYPE -->
+
+<div class="form-group">
+<label>Lead Type</label>
+<select name="lead_type" id="leadType" required>
+<option value="Cold">Cold</option>
+<option value="Warm">Warm</option>
+<option value="Hot">Hot</option>
+</select>
+</div>
+
+<!-- FUNNEL STAGE -->
+
+<div class="form-group">
+<label>Funnel Stage</label>
+<select name="funnel_stage" id="funnelStage" required></select>
+</div>
+
+<!-- STAGE ORDER -->
+
+<div class="form-group">
+<label>Stage Order</label>
+<input type="text" name="stage_order" id="stageOrder" readonly>
+</div>
+
+<!-- DEAL STATUS -->
+
+<div class="form-group">
+<label>Deal Status</label>
+<select name="deal_status" id="dealStatus">
+<option>Open</option>
+<option>Won</option>
+<option>Lost</option>
+</select>
+</div>
+
+<!-- FOLLOWUP DAYS -->
+
+<div class="form-group">
+<label>Follow-up Days</label>
+<input type="number" name="followup_days" min="1" max="365">
+</div>
+
+<!-- LOST REASON -->
+
+<div class="form-group">
+<label>Lost Reason</label>
+<select name="lost_reason" id="lostReason"></select>
+</div>
+
+</div>
+
+<div class="form-submit">
+<button type="submit">Submit Lead</button>
+</div>
+
+</form>
+</div>
+
+<script>
+
+// ---------------- DROPDOWN DATA ----------------
+
+var industries = ["FinTech","Healthcare","Education","E-commerce","SaaS",
+"Manufacturing","Logistics","Retail","Energy","Real Estate"];
+
+var leadSources = ["LinkedIn","Web","Referral","Email Campaign","Event"];
+
+var empSizes = ["1-10","11-50","51-200","201-500","501-1000","1000+"];
+
+var growths = ["Private","Public"];
+
+var lostReasons = [ " ","Budget","Timeline","Competitor","No Interest"];
+
+var states = {
+"Maharashtra":["Mumbai","Pune"],
+"Karnataka":["Bengaluru","Mysuru"],
+"Tamil Nadu":["Chennai","Coimbatore"],
+"Telangana":["Hyderabad","Warangal"],
+"Delhi":["New Delhi"]
+};
+
+var funnelStages = ["Lead","Contacted","Demo","Proposal","Deal","Lost"];
+
+// ---------------- HELPER FUNCTION ----------------
+
+function populate(select, array){
+select.innerHTML="";
+array.forEach(item=>{
+select.innerHTML += `<option>${item}</option>`;
+});
+}
+
+// ---------------- INITIAL POPULATION ----------------
+
+populate(industry, industries);
+populate(empSize, empSizes);
+populate(growth, growths);
+populate(leadSource, leadSources);
+populate(lostReason, lostReasons);
+populate(state, Object.keys(states));
+
+state.onchange=function(){
+populate(city, states[this.value]);
+};
+
+// ---------------- FUNNEL LOGIC ----------------
+
+leadType.onchange=function(){
+
+funnelStage.innerHTML="";
+
+if(this.value=="Hot"){
+funnelStages.forEach((s,i)=>{
+funnelStage.innerHTML+=`<option data-order="${i+1}">${s}</option>`;
+});
+}
+
+if(this.value=="Cold"){
+funnelStage.innerHTML=`<option data-order="6">Lost</option>`;
+}
+
+if(this.value=="Warm"){
+funnelStage.innerHTML=`<option data-order="1">Lead</option>`;
+}
+
+stageOrder.value=funnelStage.options[0].dataset.order;
+
+};
+
+funnelStage.onchange=function(){
+stageOrder.value=this.options[this.selectedIndex].dataset.order;
+};
+
+window.onload=function(){
+leadType.dispatchEvent(new Event('change'));
+};
+
+</script>
+
+{% endblock %}

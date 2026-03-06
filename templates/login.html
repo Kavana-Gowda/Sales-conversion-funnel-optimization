@@ -1,0 +1,101 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Lead CRM</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            width:300px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            background:#e53935;
+            color:white;
+            padding:10px;
+            border:none;
+        }
+
+        .error{
+            color:red;
+        }
+    </style>
+</head>
+<body> -->
+
+<!-- <div class="card">
+    <h2>🔐 Lead CRM Login</h2>
+
+    {% if error %}
+    <p class="error">{{error}}</p>
+    {% endif %}
+
+    <form method="POST">
+        <input name="username" placeholder="Username" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+</div>
+
+</body>
+</html>
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="/static/style.css">
+</head> -->
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Lead CRM Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+
+<div class="login-card">
+
+
+<img src="/static/logo.png" class="logo">
+
+<h2>Lead CRM</h2>
+<p class="subtitle">Sign in to continue</p>
+
+{% if error %}
+<p class="error">{{error}}</p>
+{% endif %}
+
+<form method="POST">
+    <input name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+
+</div>
+
+</body>
+</html>
+
+
